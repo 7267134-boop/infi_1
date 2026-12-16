@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta content="יחידה 1: המספרים הממשיים — חשבון אינפיניטסימלי 1 (20474). לימוד מקיף של יסודות השפה המתמטית, לוגיקה, קבוצות ואינדוקציה מתמטית, מבנה מערכות המספרים, הוכחת אי-רציונליות של שורש 2, אקסיומות השדה והסדר, שדה סדור שלם, תכונת ארכימדס, צפיפות הרציונליים והאי-רציונליים, ערך מוחלט ואי-שוויון המשולש, קטעים והישר הממשי, שברים עשרוניים, מעבדת סימולציות אינטראקטיבית ופתרון שאלות הוכחה ותרגול מהספר." name="ai-document-summary"/>
 <title>חשבון אינפיניטסימלי 1 (20474) — יחידה 1: המספרים הממשיים — מערכת למידה, הוכחות, תרגילים וסימולציות אינטראקטיביות</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -166,6 +167,21 @@ mjx-utext, mjx-mtext { unicode-bidi: plaintext; font-family: 'Heebo', 'Assistant
 .jmp-bar { margin-top: 0.625rem; padding-top: 0.5rem; border-top: 1px solid rgba(186, 230, 253, 0.8); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
 .jmp-btn { padding: 0.25rem 0.75rem; border-radius: 0.75rem; background: #0284c7; color: #ffffff; font-size: 0.75rem; font-weight: 800; cursor: pointer; transition: all 0.15s ease; }
 .jmp-btn:hover { background: #0369a1; }
+
+/* YT-VIDEO-SUMMARY-CSS */
+.nav-btn.has-video-btn { padding-left: 4.35rem !important; }
+.video-btn-hint {
+    position: absolute; left: 2.25rem; top: 50%; transform: translateY(-50%);
+    width: 1.5rem; height: 1.5rem; border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.96); color: #dc2626;
+    border: 1px solid #fca5a5; display: flex; align-items: center; justify-content: center;
+    z-index: 20; transition: all 0.18s ease; text-decoration: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.video-btn-hint:hover {
+    background: #dc2626; color: #ffffff; border-color: #b91c1c;
+    transform: translateY(-50%) scale(1.06);
+}
 </style>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style id="unit1-three-modes-styles">
@@ -653,22 +669,22 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
 </p>
 </div><div class="relative z-10 flex-1 overflow-y-auto blue-scroll p-3 space-y-1"><!-- ==================== PART 1: EXPLANATIONS & LEARNING ==================== --><div class="nav-group-header"><div class="nav-group-title"><span>💡</span><span>חלק ראשון: הסברים, מושגים ולימוד</span></div><div class="nav-group-desc">
 הסבר שוטף, בהיר ומעמיק המשלב את כל ההגדרות, האקסיומות, הטענות, הלמות והמשפטים (1.1–1.66), איורים גיאומטריים וכפתורי סימולציה עגולים.
-</div></div><!-- Tab 11 --><div class="relative group/nav mb-1"><button class="nav-btn active-nav" id="btn-tab-11" onclick="showTab('tab-11')"><span>🧩 1.1 קבוצות, יחסים, פעולות, לוגיקה ואינדוקציה (1.1–1.17)</span>
+</div></div><!-- Tab 11 --><div class="relative group/nav mb-1"><button class="nav-btn active-nav has-video-btn" id="btn-tab-11" onclick="showTab('tab-11')"><span>🧩 1.1 קבוצות, יחסים, פעולות, לוגיקה ואינדוקציה (1.1–1.17)</span>
 </button>
 <button class="q-btn-hint absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-blue-600 hover:text-white text-blue-700 flex items-center justify-center text-xs font-bold transition-all border border-blue-200 shadow-2xs cursor-pointer z-10" onclick="showQuestions('tab-11', '1.1 קבוצות, יחסים, פעולות, לוגיקה ואינדוקציה (1.1–1.17)', event)" title="שאלות תרגול והעמקה ליחידה 1.1">❓
-</button></div><!-- Tab 12 --><div class="relative group/nav mb-1"><button class="nav-btn" id="btn-tab-12" onclick="showTab('tab-12')"><span>📏 1.2 מערכות מספרים, <span class="font-mono font-bold" dir="ltr">√2</span>, הישר ושברים עשרוניים (1.18–1.23)</span>
+</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=4N47ENofJeA&list=PLTtADTcICtHw" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (1.1)" aria-label="סרטון סיכום ב-YouTube (1.1)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a></div><!-- Tab 12 --><div class="relative group/nav mb-1"><button class="nav-btn has-video-btn" id="btn-tab-12" onclick="showTab('tab-12')"><span>📏 1.2 מערכות מספרים, <span class="font-mono font-bold" dir="ltr">√2</span>, הישר ושברים עשרוניים (1.18–1.23)</span>
 </button>
 <button class="q-btn-hint absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-blue-600 hover:text-white text-blue-700 flex items-center justify-center text-xs font-bold transition-all border border-blue-200 shadow-2xs cursor-pointer z-10" onclick="showQuestions('tab-12', '1.2 מערכות מספרים, שורש 2, הישר הממשי ושברים עשרוניים (1.18–1.23)', event)" title="שאלות תרגול והעמקה ליחידה 1.2">❓
-</button></div><!-- Tab 13 --><div class="relative group/nav mb-1"><button class="nav-btn" id="btn-tab-13" onclick="showTab('tab-13')"><span>⚖️ 1.3 אקסיומות השדה, אלגברה, <span class="font-serif font-bold" dir="ltr">Σ</span> והבינום (1.24–1.34)</span>
+</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=-rDrx6wuarc&list=PLTtADTcICtHw" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (1.2)" aria-label="סרטון סיכום ב-YouTube (1.2)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a></div><!-- Tab 13 --><div class="relative group/nav mb-1"><button class="nav-btn has-video-btn" id="btn-tab-13" onclick="showTab('tab-13')"><span>⚖️ 1.3 אקסיומות השדה, אלגברה, <span class="font-serif font-bold" dir="ltr">Σ</span> והבינום (1.24–1.34)</span>
 </button>
 <button class="q-btn-hint absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-blue-600 hover:text-white text-blue-700 flex items-center justify-center text-xs font-bold transition-all border border-blue-200 shadow-2xs cursor-pointer z-10" onclick="showQuestions('tab-13', '1.3 אקסיומות השדה, כללים אלגבריים, סכימה ונוסחת הבינום (1.24–1.34)', event)" title="שאלות תרגול והעמקה ליחידה 1.3">❓
-</button></div><!-- Tab 14 --><div class="relative group/nav mb-1"><button class="nav-btn" id="btn-tab-14" onclick="showTab('tab-14')"><span>📐 1.4 אקסיומות הסדר, ברנולי, קטעים וערך מוחלט (1.35–1.51)</span>
+</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=XEt_zyoG9mg&list=PLTtADTcICtHw" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (1.3)" aria-label="סרטון סיכום ב-YouTube (1.3)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a></div><!-- Tab 14 --><div class="relative group/nav mb-1"><button class="nav-btn has-video-btn" id="btn-tab-14" onclick="showTab('tab-14')"><span>📐 1.4 אקסיומות הסדר, ברנולי, קטעים וערך מוחלט (1.35–1.51)</span>
 </button>
 <button class="q-btn-hint absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-blue-600 hover:text-white text-blue-700 flex items-center justify-center text-xs font-bold transition-all border border-blue-200 shadow-2xs cursor-pointer z-10" onclick="showQuestions('tab-14', '1.4 אקסיומות הסדר, ברנולי, קטעים, מקסימום, ערך מוחלט ומרחק (1.35–1.51)', event)" title="שאלות תרגול והעמקה ליחידה 1.4">❓
-</button></div><!-- Tab 15 --><div class="relative group/nav mb-1"><button class="nav-btn" id="btn-tab-15" onclick="showTab('tab-15')"><span>🏛️ 1.5 השלמות, שורשים, ממוצעים, ארכימדס, צפיפות ודדקינד (1.52–1.66)</span>
+</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=Z15YnDaIntk&list=PLTtADTcICtHw" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (1.4)" aria-label="סרטון סיכום ב-YouTube (1.4)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a></div><!-- Tab 15 --><div class="relative group/nav mb-1"><button class="nav-btn has-video-btn" id="btn-tab-15" onclick="showTab('tab-15')"><span>🏛️ 1.5 השלמות, שורשים, ממוצעים, ארכימדס, צפיפות ודדקינד (1.52–1.66)</span>
 </button>
 <button class="q-btn-hint absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-blue-600 hover:text-white text-blue-700 flex items-center justify-center text-xs font-bold transition-all border border-blue-200 shadow-2xs cursor-pointer z-10" onclick="showQuestions('tab-15', '1.5 אקסיומת השלמות, שורשים, אי-שוויון הממוצעים, ארכימדס, צפיפות וחתכי דדקינד (1.52–1.66)', event)" title="שאלות תרגול והעמקה ליחידה 1.5">❓
-</button></div><hr class="part-divider"/>
+</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=SOdU7zVG358&list=PLTtADTcICtHw" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (1.5)" aria-label="סרטון סיכום ב-YouTube (1.5)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a></div><hr class="part-divider"/>
 <!-- ==================== PART 2: FORMAL PROOFS ==================== --><div class="nav-group-header"><div class="nav-group-title"><span>📜</span><span>חלק שני: ההוכחות הפורמליות שלב-אחר-שלב</span></div><div class="nav-group-desc">
 כל ההוכחות הפורמליות של יחידה 1 מפורקות לשלבים מנומקים וברורים, בליווי סימולציה אינטראקטיבית המסונכרנת עם שלבי ההוכחה.
 </div></div><!-- Tab 21 --><div class="relative group/nav mb-1"><button class="nav-btn" id="btn-tab-21" onclick="showTab('tab-21')"><span>🔍 2.1 הוכחות: קבוצות, אינדוקציה, שוקולד ואי-רציונליות <span class="font-mono font-bold" dir="ltr">√2</span></span>
@@ -1206,7 +1222,54 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
 נתונה טבלת שוקולד המורכבת מ-$n$ קוביות. בכל פעולת שבירה מותר לקחת חתיכה אחת ולשבור אותה לאורך קו הפרדה ישר לשני חלקים. <strong>טענה:</strong> כדי לפרק טבלת שוקולד בת $n$ קוביות לקוביות בודדות, נדרשות תמיד <strong>בדיוק $n-1$ פעולות שבירה</strong> (ללא תלות בסדר השבירות!).
 </div><div class="text-xs md:text-sm text-slate-700 leading-relaxed space-y-1.5"><p><strong>הבהרה וקשר לוגי:</strong> מדוע אנו זקוקים כאן ל<strong>אינדוקציה שלמה</strong> ולא לאינדוקציה רגילה? משום שכששוברים טבלה בת $n+1$ קוביות לשני חלקים, איננו מקבלים בהכרח חלק בן $n$ קוביות וחלק בן קובייה אחת — אלא שני חלקים בגדלים $n_1$ ו-$n_2$ המקיימים $n_1 + n_2 = n+1$ כאשר $1 \le n_1, n_2 \le n$!<br/><strong>הוכחה באינדוקציה שלמה:</strong><br/>• <em>בסיס ($n=1$):</em> קובייה בודדת כבר מפורקת, ולכן דורשת $1-1 = 0$ שבירות.<br/>• <em>צעד האינדוקציה השלמה:</em> נניח שלכל $k \in \{1, 2, \dots, n\}$, פירוק טבלה בת $k$ קוביות דורש $k-1$ שבירות. ניקח טבלה בת $n+1$ קוביות. השבירה הראשונה מחלקת אותה לשני חלקים בני $n_1$ ו-$n_2$ קוביות ($n_1 + n_2 = n+1$, $1 \le n_1, n_2 \le n$). לפי הנחת האינדוקציה השלמה, פירוק החלק הראשון דורש $n_1 - 1$ שבירות ופירוק החלק השני דורש $n_2 - 1$ שבירות. סך כל השבירות הוא: $1 + (n_1 - 1) + (n_2 - 1) = n_1 + n_2 - 1 = (n+1) - 1 = n$ שבירות, כנדרש!</p>
 <p class="text-slate-600"><strong>הדגמה קצרה:</strong> עבור טבלת שוקולד בגודל $4 \times 7 = 28$ קוביות, תמיד יידרשו בדיוק $28 - 1 = 27$ שבירות, בכל דרך שלא נבחר לשבור אותה!</p>
-</div></article></div><div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar"><button class="subchapter-nav-btn" disabled="" title="זהו תת-הפרק הראשון ביחידה 1" type="button"><span>➡️</span><span>הקודם (תחילת יחידה 1)</span>
+</div></article></div>
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 1.1</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    1.1 קבוצות, יחסים, פעולות, לוגיקה ואינדוקציה (1.1–1.17)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=4N47ENofJeA&list=PLTtADTcICtHw"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="4N47ENofJeA"
+            data-yt-list="PLTtADTcICtHw"
+            data-yt-title="1.1 קבוצות, יחסים, פעולות, לוגיקה ואינדוקציה (1.1–1.17) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="1.1 קבוצות, יחסים, פעולות, לוגיקה ואינדוקציה (1.1–1.17) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
+<div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar"><button class="subchapter-nav-btn" disabled="" title="זהו תת-הפרק הראשון ביחידה 1" type="button"><span>➡️</span><span>הקודם (תחילת יחידה 1)</span>
 </button><span class="text-xs font-extrabold text-sky-900 px-2 py-1 rounded-lg bg-white/80 border border-sky-200">תת-פרק 1 מתוך 16</span>
 <button class="subchapter-nav-btn" onclick="showTab('tab-12')" title="מעבר לתת-הפרק הבא: 1.2 מערכות מספרים, $\sqrt{2}$, הישר ושברים עשרוניים" type="button"><span>הבא: 1.2 מערכות מספרים, $\sqrt{2}$, הישר ושברים עשרוניים</span><span>⬅️</span>
 </button></div></section><section class="tab-content" id="tab-12"><div class="formal-mode-view"><div class="content-wrapper bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-blue-200/80 mb-8"><div class="flex items-center justify-between flex-wrap gap-3 mb-4"><div class="flex items-center gap-3"><span class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-900 border border-blue-300">חלק א' • יחידה 1.2</span><span class="text-slate-500 text-xs font-semibold">מערכות המספרים ($\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}$), אי-רציונליות $\sqrt{2}$, הישר הממשי ושברים עשרוניים (1.18–1.23)</span></div><button class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-2xs" onclick="showQuestions('tab-12', '1.2 מערכות מספרים, שורש 2, הישר הממשי ושברים עשרוניים (1.18–1.23)', event)"><span>❓</span><span>שאלות תרגול ליחידה 1.2</span>
@@ -1395,7 +1458,54 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
 נרצה להציג את $x = 0.272727\dots = 0.\overline{27}$ כמנה של שני שלמים. מכיוון שאורך המחזור הוא $2$, נכפול ב-$10^2 = 100$: נקבל $100x = 27.2727\dots = 27 + x$. נעביר אגפים: $99x = 27 \Rightarrow x = \frac{27}{99} = \frac{3}{11}$.
 </div><div class="text-xs md:text-sm text-slate-700 leading-relaxed space-y-1.5"><p><strong>הבהרה וקשר לוגי:</strong> השיטה הכללית: אם אורך המחזור הוא $k$ ספרות, כופלים את $x$ ב-$10^k$ ומחסרים את $x$ המקורי. הזנב האינסופי המחזורי מתבטל כולו בחיסור, ונשארת משוואה ליניארית פשוטה עם מקדמים שלמים!</p>
 <p class="text-slate-600"><strong>הדגמה קצרה:</strong> אם נפעיל את אותה שיטה על $x = 0.999\dots$ (מחזור באורך $1$), נכפול ב-$10$: $10x = 9.999\dots = 9 + x \Rightarrow 9x = 9 \Rightarrow x = 1$!</p>
-</div></article></div><div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar"><button class="subchapter-nav-btn" onclick="showTab('tab-11')" title="מעבר לתת-הפרק הקודם: 1.1 קבוצות, יחסים, פעולות, לוגיקה ואינדוקציה" type="button"><span>➡️</span><span>הקודם: 1.1 קבוצות, יחסים, פעולות, לוגיקה ואינדוקציה</span>
+</div></article></div>
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 1.2</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    1.2 מערכות מספרים, √2 , הישר ושברים עשרוניים (1.18–1.23)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=-rDrx6wuarc&list=PLTtADTcICtHw"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="-rDrx6wuarc"
+            data-yt-list="PLTtADTcICtHw"
+            data-yt-title="1.2 מערכות מספרים, √2 , הישר ושברים עשרוניים (1.18–1.23) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="1.2 מערכות מספרים, √2 , הישר ושברים עשרוניים (1.18–1.23) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
+<div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar"><button class="subchapter-nav-btn" onclick="showTab('tab-11')" title="מעבר לתת-הפרק הקודם: 1.1 קבוצות, יחסים, פעולות, לוגיקה ואינדוקציה" type="button"><span>➡️</span><span>הקודם: 1.1 קבוצות, יחסים, פעולות, לוגיקה ואינדוקציה</span>
 </button><span class="text-xs font-extrabold text-sky-900 px-2 py-1 rounded-lg bg-white/80 border border-sky-200">תת-פרק 2 מתוך 16</span>
 <button class="subchapter-nav-btn" onclick="showTab('tab-13')" title="מעבר לתת-הפרק הבא: 1.3 אקסיומות השדה, אלגברה, $\Sigma$ והבינום" type="button"><span>הבא: 1.3 אקסיומות השדה, אלגברה, $\Sigma$ והבינום</span><span>⬅️</span>
 </button></div></section><section class="tab-content" id="tab-13"><div class="formal-mode-view"><div class="content-wrapper bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-blue-200/80 mb-8"><div class="flex items-center justify-between flex-wrap gap-3 mb-4"><div class="flex items-center gap-3"><span class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-900 border border-blue-300">חלק א' • יחידה 1.3</span><span class="text-slate-500 text-xs font-semibold">אקסיומות השדה, כללים אלגבריים, סכימה $\Sigma$, חיסור וחילוק, כפל מקוצר ונוסחת הבינום (1.24–1.34)</span></div><button class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-2xs" onclick="showQuestions('tab-13', '1.3 אקסיומות השדה, כללים אלגבריים, סכימה ונוסחת הבינום (1.24–1.34)', event)"><span>❓</span><span>שאלות תרגול ליחידה 1.3</span>
@@ -1637,7 +1747,54 @@ $$\binom{n}{i} = \frac{n!}{i!(n-i)!} = \frac{1 \cdot 2 \cdots (n-i) \cdot (n-(i-
 עבור $n \in \mathbb{N} \cup \{0\}$, <strong>העצרת</strong> $n!$ מוגדרת על-ידי $0! = 1$ ו-$n! = 1 \cdot 2 \cdots n$, ו<strong>המקדם הבינומי</strong> עבור $0 \le i \le n$ מוגדר על-ידי $\binom{n}{i} = \frac{n!}{i!(n-i)!}$.<br/><strong>משפט 1.34 (נוסחת הבינום של ניוטון):</strong> לכל $a, b \in \mathbb{R}$ ולכל $n \in \mathbb{N}$ מתקיים: $$(a + b)^n = \sum_{i=0}^n \binom{n}{i} a^{n-i} b^i = \binom{n}{0}a^n + \binom{n}{1}a^{n-1}b + \dots + \binom{n}{n}b^n$$
 </div><div class="text-xs md:text-sm text-slate-700 leading-relaxed space-y-1.5"><p><strong>הבהרה וקשר לוגי:</strong> מקדמי הבינום מקיימים שתי זהויות יסודיות שמייצרות את <strong>משולש פסקל</strong>:<br/>1. <em>סימטריה:</em> $\binom{n}{i} = \binom{n}{n-i}$ (ולכן כל שורה במשולש פסקל היא סימטרית).<br/>2. <em>זהות פסקל:</em> $\binom{n}{i-1} + \binom{n}{i} = \binom{n+1}{i}$ (כל איבר במשולש פסקל הוא סכום שני האיברים שמעליו).<br/>זהות פסקל היא המנוע של הוכחת משפט 1.34 באינדוקציה מתמטית: כשכופלים את $(a+b)^n$ ב-$(a+b)$, כל איבר $a^{n+1-i}b^i$ מתקבל מסכום של $\binom{n}{i}a^{n-i}b^i \cdot a$ ושל $\binom{n}{i-1}a^{n-(i-1)}b^{i-1} \cdot b$, וסכום מקדמיהם הוא בדיוק $\binom{n}{i} + \binom{n}{i-1} = \binom{n+1}{i}$!</p>
 <p class="text-slate-600"><strong>הדגמה קצרה:</strong> הצבת $a=1, b=1$ בנוסחת הבינום נותנת מיד את סכום השורה ה-$n$-ית במשולש פסקל: $\sum_{i=0}^n \binom{n}{i} = (1+1)^n = 2^n$. הצבת $a=1, b=-1$ נותנת את הסכום המתחלף $\sum_{i=0}^n (-1)^i \binom{n}{i} = (1-1)^n = 0$.</p>
-</div></article></div><div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar"><button class="subchapter-nav-btn" onclick="showTab('tab-12')" title="מעבר לתת-הפרק הקודם: 1.2 מערכות מספרים, $\sqrt{2}$, הישר ושברים עשרוניים" type="button"><span>➡️</span><span>הקודם: 1.2 מערכות מספרים, $\sqrt{2}$, הישר ושברים עשרוניים</span>
+</div></article></div>
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 1.3</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    1.3 אקסיומות השדה, אלגברה, Σ והבינום (1.24–1.34)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=XEt_zyoG9mg&list=PLTtADTcICtHw"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="XEt_zyoG9mg"
+            data-yt-list="PLTtADTcICtHw"
+            data-yt-title="1.3 אקסיומות השדה, אלגברה, Σ והבינום (1.24–1.34) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="1.3 אקסיומות השדה, אלגברה, Σ והבינום (1.24–1.34) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
+<div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar"><button class="subchapter-nav-btn" onclick="showTab('tab-12')" title="מעבר לתת-הפרק הקודם: 1.2 מערכות מספרים, $\sqrt{2}$, הישר ושברים עשרוניים" type="button"><span>➡️</span><span>הקודם: 1.2 מערכות מספרים, $\sqrt{2}$, הישר ושברים עשרוניים</span>
 </button><span class="text-xs font-extrabold text-sky-900 px-2 py-1 rounded-lg bg-white/80 border border-sky-200">תת-פרק 3 מתוך 16</span>
 <button class="subchapter-nav-btn" onclick="showTab('tab-14')" title="מעבר לתת-הפרק הבא: 1.4 אקסיומות הסדר, ברנולי, קטעים וערך מוחלט" type="button"><span>הבא: 1.4 אקסיומות הסדר, ברנולי, קטעים וערך מוחלט</span><span>⬅️</span>
 </button></div></section><section class="tab-content" id="tab-14"><div class="formal-mode-view"><div class="content-wrapper bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-blue-200/80 mb-8"><div class="flex items-center justify-between flex-wrap gap-3 mb-4"><div class="flex items-center gap-3"><span class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-900 border border-blue-300">חלק א' • יחידה 1.4</span><span class="text-slate-500 text-xs font-semibold">אקסיומות הסדר, אי-שוויונות, ברנולי, קטעים, מקסימום ומינימום, ערך מוחלט ומרחק (1.35–1.51)</span></div><button class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-2xs" onclick="showQuestions('tab-14', '1.4 אקסיומות הסדר, ברנולי, קטעים, מקסימום, ערך מוחלט ומרחק (1.35–1.51)', event)"><span>❓</span><span>שאלות תרגול ליחידה 1.4</span>
@@ -1965,7 +2122,54 @@ $$\binom{n}{i} = \frac{n!}{i!(n-i)!} = \frac{1 \cdot 2 \cdots (n-i) \cdot (n-(i-
 לכל $a, b, c \in \mathbb{R}$ מתקיים: $$d(a, c) \le d(a, b) + d(b, c)$$ (כלומר $|a - c| \le |a - b| + |b - c|$).
 </div><div class="text-xs md:text-sm text-slate-700 leading-relaxed space-y-1.5"><p><strong>הבהרה וקשר לוגי:</strong> <strong>הוכחה:</strong> נכתוב $a - c = (a - b) + (b - c)$ ונפעיל את אי-שוויון המשולש (טענה 1.49): $$d(a, c) = |a - c| = |(a - b) + (b - c)| \le |a - b| + |b - c| = d(a, b) + d(b, c)$$מתי מתקיים שוויון $d(a,c) = d(a,b) + d(b,c)$? אם ורק אם ל-$a-b$ ול-$b-c$ יש אותו סימן, כלומר אם ורק אם <strong>הנקודה $b$ נמצאת על הישר בין $a$ ל-$c$</strong> ($a \le b \le c$ או $c \le b \le a$)!</p>
 <p class="text-slate-600"><strong>הדגמה קצרה:</strong> באמצעות תכונה זו נוכל לפתור מיד בעיות קיצון כמו מציאת המינימום של $|x - a| + |x - c|$: הסכום שווה ל-$d(a,x) + d(x,c) \ge d(a,c) = |a-c|$, והמינימום $|a-c|$ מושג לכל $x$ בקטע שבין $a$ ל-$c$!</p>
-</div></article></div><div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar"><button class="subchapter-nav-btn" onclick="showTab('tab-13')" title="מעבר לתת-הפרק הקודם: 1.3 אקסיומות השדה, אלגברה, $\Sigma$ והבינום" type="button"><span>➡️</span><span>הקודם: 1.3 אקסיומות השדה, אלגברה, $\Sigma$ והבינום</span>
+</div></article></div>
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 1.4</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    1.4 אקסיומות הסדר, ברנולי, קטעים וערך מוחלט (1.35–1.51)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=Z15YnDaIntk&list=PLTtADTcICtHw"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="Z15YnDaIntk"
+            data-yt-list="PLTtADTcICtHw"
+            data-yt-title="1.4 אקסיומות הסדר, ברנולי, קטעים וערך מוחלט (1.35–1.51) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="1.4 אקסיומות הסדר, ברנולי, קטעים וערך מוחלט (1.35–1.51) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
+<div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar"><button class="subchapter-nav-btn" onclick="showTab('tab-13')" title="מעבר לתת-הפרק הקודם: 1.3 אקסיומות השדה, אלגברה, $\Sigma$ והבינום" type="button"><span>➡️</span><span>הקודם: 1.3 אקסיומות השדה, אלגברה, $\Sigma$ והבינום</span>
 </button><span class="text-xs font-extrabold text-sky-900 px-2 py-1 rounded-lg bg-white/80 border border-sky-200">תת-פרק 4 מתוך 16</span>
 <button class="subchapter-nav-btn" onclick="showTab('tab-15')" title="מעבר לתת-הפרק הבא: 1.5 השלמות, שורשים, ממוצעים, ארכימדס, צפיפות ודדקינד" type="button"><span>הבא: 1.5 השלמות, שורשים, ממוצעים, ארכימדס, צפיפות ודדקינד</span><span>⬅️</span>
 </button></div></section><section class="tab-content" id="tab-15"><div class="formal-mode-view"><div class="content-wrapper bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-blue-200/80 mb-8"><div class="flex items-center justify-between flex-wrap gap-3 mb-4"><div class="flex items-center gap-3"><span class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-900 border border-blue-300">חלק א' • יחידה 1.5</span><span class="text-slate-500 text-xs font-semibold">אקסיומת השלמות, שורשים, אי-שוויון הממוצעים, ארכימדס, החלק השלם, צפיפות וחתכי דדקינד (1.52–1.66)</span></div><button class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-2xs" onclick="showQuestions('tab-15', '1.5 אקסיומת השלמות, שורשים, אי-שוויון הממוצעים, ארכימדס, צפיפות וחתכי דדקינד (1.52–1.66)', event)"><span>❓</span><span>שאלות תרגול ליחידה 1.5</span>
@@ -2290,7 +2494,54 @@ $$L = \{q \in \mathbb{Q} \mid q \le 0\} \cup L_1^+ L_2^+, \qquad R = \mathbb{Q} 
 <button class="sim-launcher-circle shrink-0" data-sim-id="sim-dedekind-דדקינד" onclick="openSimModal('sim-dedekind-דדקינד', 1)" title="פתיחת סימולציה אינטראקטיבית ייעודית" type="button"></button></div><div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm md:text-base text-slate-900 leading-relaxed mb-2.5"><strong>הגדרת חתך דדקינד:</strong> <strong>חתך</strong> של קבוצת המספרים הרציונליים $\mathbb{Q}$ הוא זוג סדור $(L, R)$ של תת-קבוצות של $\mathbb{Q}$ המקיימות 4 תנאים:<br/><strong>(1)</strong> $L \subseteq \mathbb{Q}$, $R \subseteq \mathbb{Q}$, וגם $L \neq \emptyset$, $R \neq \emptyset$.<br/><strong>(2)</strong> $L \cap R = \emptyset$ ו-$L \cup R = \mathbb{Q}$ (חלוקה של כל $\mathbb{Q}$ לשני חלקים זרים).<br/><strong>(3)</strong> כל איבר של $L$ קטן מכל איבר של $R$ ($\forall l \in L,\; \forall r \in R : l &lt; r$).<br/><strong>(4)</strong> לקבוצה השמאלית $L$ <strong>אין מקסימום</strong>.
 </div><div class="text-xs md:text-sm text-slate-700 leading-relaxed space-y-1.5"><p><strong>הבהרה וקשר לוגי:</strong> <strong>איך חתכי דדקינד בונים את המספרים הממשיים $\mathbb{R}$?</strong><br/>• כל מספר ממשי $\alpha$ מיוצג באופן יחיד על ידי החתך $(L_\alpha, R_\alpha)$ שבו $L_\alpha = \{q \in \mathbb{Q} \mid q &lt; \alpha\}$ ו-$R_\alpha = \{q \in \mathbb{Q} \mid q \ge \alpha\}$.<br/>• <em>מתי חתך $(L,R)$ מייצג מספר רציונלי ומתי אי-רציונלי?</em> החתך מייצג מספר רציונלי $q_0 \in \mathbb{Q}$ אם ורק אם לקבוצה הימנית $R$ <strong>יש מינימום</strong> ($q_0 = \min R$)! אם ל-$R$ אין מינימום (כמו בחתך של $\sqrt{2}$ שבו $R = \{q \in \mathbb{Q}^+ \mid q^2 &gt; 2\}$), החתך מייצג מספר אי-רציונלי שסותם את ה'חור' ב-$\mathbb{Q}$!<br/>• <em>יחס הסדר בין חתכים:</em> $(L, R) \le (L', R') \iff L \subseteq L'$.<br/>• <em>חיבור חתכים:</em> $(L, R) + (L', R') = (L + L',\; R + R')$ כאשר $L+L' = \{a+b \mid a \in L, b \in L'\}$.<br/>• <em>הנגדי של חתך $a = (L, R)$:</em> אם $a$ אי-רציונלי אז $-a = (-R, -L)$; אם $a$ רציונלי (כלומר קיים $m = \min R$), מעבירים את $-m$ מ-$-L$ ל-$-R$ כדי שלקבוצה השמאלית לא יהיה מקסימום: $-a = (-R \setminus \{-m\},\; -L \cup \{-m\})$.<br/>• <em>כפל חתכים חיוביים ($0 \in L, 0 \in L'$):</em> $(L, R) \cdot (L', R') = (\mathbb{Q} \setminus (R R'),\; R R')$.<br/>מערכת כל החתכים $\mathcal{D}$ עם הפעולות הללו מקיימת את כל אקסיומות השדה, הסדר והשלמות, ומוכיחה את קיומו של שדה סדור שלם!</p>
 <p class="text-slate-600"><strong>הדגמה קצרה:</strong> החתך המייצג את המספר הרציונלי $3$ הוא $L_3 = \{q \in \mathbb{Q} \mid q &lt; 3\}$ ו-$R_3 = \{q \in \mathbb{Q} \mid q \ge 3\}$ (שלו יש מינימום $\min R_3 = 3$). החתך המייצג את $\sqrt{2}$ הוא $R_{\sqrt{2}} = \{q \in \mathbb{Q} \mid q &gt; 0 \land q^2 &gt; 2\}$ ו-$L_{\sqrt{2}} = \mathbb{Q} \setminus R_{\sqrt{2}}$ (שבו גם ל-$L$ אין מקסימום וגם ל-$R$ אין מינימום!).</p>
-</div></article></div><div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar"><button class="subchapter-nav-btn" onclick="showTab('tab-14')" title="מעבר לתת-הפרק הקודם: 1.4 אקסיומות הסדר, ברנולי, קטעים וערך מוחלט" type="button"><span>➡️</span><span>הקודם: 1.4 אקסיומות הסדר, ברנולי, קטעים וערך מוחלט</span>
+</div></article></div>
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 1.5</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    1.5 השלמות, שורשים, ממוצעים, ארכימדס, צפיפות ודדקינד (1.52–1.66)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=SOdU7zVG358&list=PLTtADTcICtHw"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="SOdU7zVG358"
+            data-yt-list="PLTtADTcICtHw"
+            data-yt-title="1.5 השלמות, שורשים, ממוצעים, ארכימדס, צפיפות ודדקינד (1.52–1.66) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="1.5 השלמות, שורשים, ממוצעים, ארכימדס, צפיפות ודדקינד (1.52–1.66) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
+<div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar"><button class="subchapter-nav-btn" onclick="showTab('tab-14')" title="מעבר לתת-הפרק הקודם: 1.4 אקסיומות הסדר, ברנולי, קטעים וערך מוחלט" type="button"><span>➡️</span><span>הקודם: 1.4 אקסיומות הסדר, ברנולי, קטעים וערך מוחלט</span>
 </button><span class="text-xs font-extrabold text-sky-900 px-2 py-1 rounded-lg bg-white/80 border border-sky-200">תת-פרק 5 מתוך 16</span>
 <button class="subchapter-nav-btn" onclick="showTab('tab-21')" title="מעבר לתת-הפרק הבא: 2.1 הוכחות: קבוצות, אינדוקציה, שוקולד ו-$\sqrt{2}$" type="button"><span>הבא: 2.1 הוכחות: קבוצות, אינדוקציה, שוקולד ו-$\sqrt{2}$</span><span>⬅️</span>
 </button></div></section><section class="tab-content" id="tab-21"><div class="formal-mode-view"><div class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-blue-100 via-sky-50 to-indigo-50 border-2 border-blue-400/80 shadow-xs flex items-center justify-between flex-wrap gap-3"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-blue-800 text-white flex items-center justify-center font-black text-xl shadow-sm">ב'</span><div><h2 class="text-sm md:text-base font-black text-blue-950">חלק שני: הפורמליזם המתמטי וההוכחות שלב-אחר-שלב</h2>
@@ -9699,6 +9950,7 @@ window.ensureTabVisualsRendered = function(secEl) {
   if (navBar) renderMathInElementSafe(navBar);
 };
 function showTab(tabId) {
+            if (typeof pauseAllSummaryVideos === "function") pauseAllSummaryVideos();
   if (!tabId) return;
   const targetSec = document.getElementById(tabId);
   if (!targetSec) return;
@@ -10244,6 +10496,7 @@ function hydrateEyeLevelDiagramsInSection(secEl) {
   if (eyeView) renderMathInElementSafe(eyeView, true);
 }
 function setStudyMode(mode, silent = false) {
+            if (typeof pauseAllSummaryVideos === "function") pauseAllSummaryVideos();
   if (!STUDY_MODE_CONFIG[mode]) mode = 'formal';
   currentStudyMode = mode;
   window.currentStudyMode = mode;
@@ -10308,6 +10561,7 @@ function setStudyMode(mode, silent = false) {
   const origShowTab = window.showTab;
   if (typeof origShowTab === 'function') {
     window.showTab = function(tabId) {
+            if (typeof pauseAllSummaryVideos === "function") pauseAllSummaryVideos();
       origShowTab(tabId);
       if (currentStudyMode === 'eyelevel') {
         const sec = document.getElementById(tabId);
@@ -10375,5 +10629,80 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- Cloudflare Web Analytics -->
 <script data-cf-beacon='{"token": "cad01214e4b14a308da59cc7a8061fd3"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script>
 <!-- End Cloudflare Web Analytics -->
+
+
+<script id="yt-summary-video-script">
+/* YT-VIDEO-SUMMARY-JS */
+
+function pauseAllSummaryVideos() {
+    document.querySelectorAll('.yt-summary-iframe').forEach(frame => {
+        try {
+            if (frame.contentWindow) {
+                frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+            }
+        } catch (e) {}
+    });
+}
+
+function initYouTubeSummaryPlayers() {
+    const isHttpOrigin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+        && window.location.origin && window.location.origin !== 'null';
+
+    document.querySelectorAll('.yt-player-slot[data-yt-id]').forEach(slot => {
+        const videoId = slot.getAttribute('data-yt-id');
+        const listId = slot.getAttribute('data-yt-list') || '';
+        const title = slot.getAttribute('data-yt-title') || 'סרטון סיכום';
+        const watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + (listId ? '&list=' + encodeURIComponent(listId) : '');
+        const iframe = slot.querySelector('.yt-summary-iframe');
+
+        if (isHttpOrigin && iframe) {
+            const params = new URLSearchParams({
+                rel: '0',
+                enablejsapi: '1',
+                origin: window.location.origin
+            });
+            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            if (!iframe.getAttribute('src')) {
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
+            }
+        } else if (!isHttpOrigin && !slot.dataset.ytFallbackReady) {
+            slot.dataset.ytFallbackReady = '1';
+            slot.innerHTML = '';
+            const link = document.createElement('a');
+            link.href = watchUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'group absolute inset-0 block w-full h-full overflow-hidden';
+            link.title = title;
+
+            const img = document.createElement('img');
+            img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/maxresdefault.jpg';
+            img.alt = title;
+            img.className = 'w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300';
+            img.onerror = function() {
+                if (!this.dataset.fb) {
+                    this.dataset.fb = '1';
+                    this.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/hqdefault.jpg';
+                }
+            };
+
+            const overlay = document.createElement('div');
+            overlay.className = 'absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10 flex flex-col items-center justify-center p-4';
+            overlay.innerHTML = '<div class="w-16 h-12 md:w-20 md:h-14 rounded-2xl bg-red-600/95 group-hover:bg-red-600 group-hover:scale-110 text-white flex items-center justify-center shadow-2xl transition-all duration-200"><svg viewBox="0 0 24 24" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg></div><div class="mt-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-xs text-white text-xs font-bold border border-white/20 text-center">צפייה ב-YouTube</div>';
+
+            link.appendChild(img);
+            link.appendChild(overlay);
+            slot.appendChild(link);
+        }
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initYouTubeSummaryPlayers);
+} else {
+    initYouTubeSummaryPlayers();
+}
+</script>
+
 </body>
 </html>

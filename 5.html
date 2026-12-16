@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta content="יחידה 5: פונקציות רציפות — חשבון אינפיניטסימלי 1 (20474). הגדרת רציפות בנקודה לפי קושי והיינה, רציפות חד-צדדית, סיווג נקודות אי-רציפות (סליקה, קפיצה, עיקרית), פעולות והרכבת פונקציות רציפות, משפטי יסוד בקטע סגור: משפט קנטור לרציפות במידה שווה (רבמ״ש), משפט ערך הביניים ומשפט בולצאנו לקיום שורש, משפטי ויירשטראס הראשון והשני (חסימות וקבלת מקסימום/מינימום), רציפות הפונקציה ההפוכה וכל 60 השאלות מהספר." name="ai-document-summary"/>
 <title>חשבון אינפיניטסימלי 1 (20474) — יחידה 5: פונקציות רציפות</title>
 <meta content="אתר הלמידה האינטראקטיבי המלא ליחידה 5 בקורס אינפי 1 (20474) של האוניברסיטה הפתוחה: פונקציות רציפות. כולל את כל ההגדרות, הטענות, הלמות והמשפטים 5.1–5.49 מילה במילה, הוכחות מלאות, דגשי הוראה וטיפים, סימולציות דו-ממד ותלת-ממד, כל 60 השאלות והפתרונות מהספר ומסע שאלות אינטגרטיבי." name="description"/>
@@ -314,6 +315,21 @@ body.sidebar-collapsed #mobile-floating-menu-btn { display: inline-flex; }
   overflow-y: visible !important;
   padding: 0.25rem 0 !important;
 }
+
+/* YT-VIDEO-SUMMARY-CSS */
+.nav-btn.has-video-btn { padding-left: 4.35rem !important; }
+.video-btn-hint {
+    position: absolute; left: 2.25rem; top: 50%; transform: translateY(-50%);
+    width: 1.5rem; height: 1.5rem; border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.96); color: #dc2626;
+    border: 1px solid #fca5a5; display: flex; align-items: center; justify-content: center;
+    z-index: 20; transition: all 0.18s ease; text-decoration: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.video-btn-hint:hover {
+    background: #dc2626; color: #ffffff; border-color: #b91c1c;
+    transform: translateY(-50%) scale(1.06);
+}
 </style>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e11d48'%3E%3Cpath d='M18.6 6.62c-1.44 0-2.8.56-3.77 1.53L12 10.98l-2.83-2.83A5.33 5.33 0 0 0 5.4 6.62C2.42 6.62 0 9.04 0 12s2.42 5.38 5.4 5.38c1.44 0 2.8-.56 3.77-1.53L12 13.02l2.83 2.83c.97.97 2.33 1.53 3.77 1.53 2.98 0 5.4-2.42 5.4-5.38s-2.42-5.38-5.4-5.38zm0 8.76c-1.04 0-2.02-.41-2.76-1.15L13.41 12l2.43-2.23c.74-.74 1.72-1.15 2.76-1.15 2.16 0 3.9 1.74 3.9 3.38s-1.74 3.38-3.9 3.38zm-13.2 0c-2.16 0-3.9-1.74-3.9-3.38s1.74-3.38 3.9-3.38c1.04 0 2.02.41 2.76 1.15L10.59 12l-2.43 2.23c-.74.74-1.72 1.15-2.76 1.15z'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <style id="unified-sidebar-styles">
@@ -552,11 +568,11 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
 <div class="p-2 rounded-xl bg-sky-100/75 border border-sky-300/90 space-y-1">
 <div class="nav-group-title text-sky-950 font-black text-xs px-1">חלק א': הסבר לימודי שוטף, איורים וסימולציות</div>
 <div class="nav-group-desc text-[10.5px] text-slate-600 px-1 mb-1">הסבר קולח ובהיר המשלב את כל ההגדרות, הלמות והמשפטים (5.1–5.49) עם כפתורי סימולציה עגולים</div>
-<div class="relative group/nav nav-item-row"><button class="nav-btn active-nav" id="btn-tab-p1-1" onclick="showTab('tab-p1-1')"><span>🎯 1.1 רציפות בנקודה, קושי, היינה ודיריכלה (5.1–5.10)</span></button><button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-sky-600 hover:text-white text-sky-800 border border-sky-300 flex items-center justify-center text-xs shadow-xs transition-all z-20 cursor-pointer" onclick="showQuestions('tab-p1-1', '1.1 רציפות בנקודה, קושי, היינה ודיריכלה (5.1–5.10)', event)" title="שאלות תרגול - יחידה 1.1">❓</button></div>
-<div class="relative group/nav nav-item-row"><button class="nav-btn" id="btn-tab-p1-2" onclick="showTab('tab-p1-2')"><span>🔗 1.2 אריתמטיקה, הרכבה ואי-רציפות (5.11–5.23)</span></button><button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-sky-600 hover:text-white text-sky-800 border border-sky-300 flex items-center justify-center text-xs shadow-xs transition-all z-20 cursor-pointer" onclick="showQuestions('tab-p1-2', '1.2 אריתמטיקה, הרכבה, חד-צדדית ואי-רציפות (5.11–5.23)', event)" title="שאלות תרגול - יחידה 1.2">❓</button></div>
-<div class="relative group/nav nav-item-row"><button class="nav-btn" id="btn-tab-p1-3" onclick="showTab('tab-p1-3')"><span>🌉 1.3 רציפות בקטע, ערך הביניים ונקודת שבת (5.24–5.34)</span></button><button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-sky-600 hover:text-white text-sky-800 border border-sky-300 flex items-center justify-center text-xs shadow-xs transition-all z-20 cursor-pointer" onclick="showQuestions('tab-p1-3', '1.3 רציפות בקטע, משפט ערך הביניים ונקודת שבת (5.24–5.34)', event)" title="שאלות תרגול - יחידה 1.3">❓</button></div>
-<div class="relative group/nav nav-item-row"><button class="nav-btn" id="btn-tab-p1-4" onclick="showTab('tab-p1-4')"><span>🏔️ 1.4 משפטי ויירשטראס, מונוטוניות והפוכות (5.35–5.45)</span></button><button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-sky-600 hover:text-white text-sky-800 border border-sky-300 flex items-center justify-center text-xs shadow-xs transition-all z-20 cursor-pointer" onclick="showQuestions('tab-p1-4', '1.4 משפטי ויירשטראס, מונוטוניות והפוכות (5.35–5.45)', event)" title="שאלות תרגול - יחידה 1.4">❓</button></div>
-<div class="relative group/nav nav-item-row"><button class="nav-btn" id="btn-tab-p1-5" onclick="showTab('tab-p1-5')"><span>📏 1.5 רציפות במידה שווה ומשפט קנטור (5.46–5.49)</span></button><button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-sky-600 hover:text-white text-sky-800 border border-sky-300 flex items-center justify-center text-xs shadow-xs transition-all z-20 cursor-pointer" onclick="showQuestions('tab-p1-5', '1.5 רציפות במידה שווה, משפט קנטור ומשפט 5.49 (5.46–5.49)', event)" title="שאלות תרגול - יחידה 1.5">❓</button></div></div>
+<div class="relative group/nav nav-item-row"><button class="nav-btn active-nav has-video-btn" id="btn-tab-p1-1" onclick="showTab('tab-p1-1')"><span>🎯 1.1 רציפות בנקודה, קושי, היינה ודיריכלה (5.1–5.10)</span></button><button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-sky-600 hover:text-white text-sky-800 border border-sky-300 flex items-center justify-center text-xs shadow-xs transition-all z-20 cursor-pointer" onclick="showQuestions('tab-p1-1', '1.1 רציפות בנקודה, קושי, היינה ודיריכלה (5.1–5.10)', event)" title="שאלות תרגול - יחידה 1.1">❓</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=XedHnyGf5z4&list=PLTtADTcICtHw" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (5.1)" aria-label="סרטון סיכום ב-YouTube (5.1)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a></div>
+<div class="relative group/nav nav-item-row"><button class="nav-btn has-video-btn" id="btn-tab-p1-2" onclick="showTab('tab-p1-2')"><span>🔗 1.2 אריתמטיקה, הרכבה ואי-רציפות (5.11–5.23)</span></button><button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-sky-600 hover:text-white text-sky-800 border border-sky-300 flex items-center justify-center text-xs shadow-xs transition-all z-20 cursor-pointer" onclick="showQuestions('tab-p1-2', '1.2 אריתמטיקה, הרכבה, חד-צדדית ואי-רציפות (5.11–5.23)', event)" title="שאלות תרגול - יחידה 1.2">❓</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=mGYVSOL2AUk&list=PLTtADTcICtHw" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (5.2)" aria-label="סרטון סיכום ב-YouTube (5.2)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a></div>
+<div class="relative group/nav nav-item-row"><button class="nav-btn has-video-btn" id="btn-tab-p1-3" onclick="showTab('tab-p1-3')"><span>🌉 1.3 רציפות בקטע, ערך הביניים ונקודת שבת (5.24–5.34)</span></button><button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-sky-600 hover:text-white text-sky-800 border border-sky-300 flex items-center justify-center text-xs shadow-xs transition-all z-20 cursor-pointer" onclick="showQuestions('tab-p1-3', '1.3 רציפות בקטע, משפט ערך הביניים ונקודת שבת (5.24–5.34)', event)" title="שאלות תרגול - יחידה 1.3">❓</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=0YrI8O3g1DI&list=PLTtADTcICtHw" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (5.3)" aria-label="סרטון סיכום ב-YouTube (5.3)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a></div>
+<div class="relative group/nav nav-item-row"><button class="nav-btn has-video-btn" id="btn-tab-p1-4" onclick="showTab('tab-p1-4')"><span>🏔️ 1.4 משפטי ויירשטראס, מונוטוניות והפוכות (5.35–5.45)</span></button><button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-sky-600 hover:text-white text-sky-800 border border-sky-300 flex items-center justify-center text-xs shadow-xs transition-all z-20 cursor-pointer" onclick="showQuestions('tab-p1-4', '1.4 משפטי ויירשטראס, מונוטוניות והפוכות (5.35–5.45)', event)" title="שאלות תרגול - יחידה 1.4">❓</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=20gkn2x4g98&list=PLTtADTcICtHw" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (5.4)" aria-label="סרטון סיכום ב-YouTube (5.4)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a></div>
+<div class="relative group/nav nav-item-row"><button class="nav-btn has-video-btn" id="btn-tab-p1-5" onclick="showTab('tab-p1-5')"><span>📏 1.5 רציפות במידה שווה ומשפט קנטור (5.46–5.49)</span></button><button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/95 hover:bg-sky-600 hover:text-white text-sky-800 border border-sky-300 flex items-center justify-center text-xs shadow-xs transition-all z-20 cursor-pointer" onclick="showQuestions('tab-p1-5', '1.5 רציפות במידה שווה, משפט קנטור ומשפט 5.49 (5.46–5.49)', event)" title="שאלות תרגול - יחידה 1.5">❓</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=kMPEG9s_iho&list=PLTtADTcICtHw" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (5.5)" aria-label="סרטון סיכום ב-YouTube (5.5)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a></div></div>
 <!-- PART 2 IN SIDEBAR -->
 <div class="p-2 rounded-xl bg-indigo-100/70 border border-indigo-300/90 space-y-1">
 <div class="nav-group-title text-indigo-950 font-black text-xs px-1">חלק ב': הפורמליזם המתמטי וההוכחות שלב-אחר-שלב</div>
@@ -1005,7 +1021,54 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
 <div class="w-full overflow-hidden bg-white rounded-xl border border-sky-200/90 p-2 shadow-2xs">
 <svg class="w-full h-auto" data-item-index="10" id="svg-p1-5_10" viewbox="0 0 660 265"></svg>
 </div></div>
-<div class="my-3 p-3 rounded-xl bg-sky-50/80 border border-sky-200/90 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-bold text-sky-950">🧭 פתיחה ישירה של שלבי ההמחשה במעבדה האינטראקטיבית:</span><div class="flex flex-wrap gap-1.5"><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-10', 1)" type="button">🧪 שלב 1</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-10', 2)" type="button">🧪 שלב 2</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-10', 3)" type="button">🧪 שלב 3</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-10', 4)" type="button">🧪 שלב 4</button></div></div></div></div><div class="sub-nav-footer" data-subnav="tab-p1-1"><button class="sub-nav-btn" onclick="showTab('tab-catalog')" title="מעבר אל אינדקס כל המשפטים, הלמות והמושגים (5.1–5.49)" type="button"><span class="font-mono text-sm">→</span><span>הקודם: אינדקס כל המשפטים, הלמות והמושגים (5.1–5.49)</span></button><span class="text-[11px] font-bold text-sky-900 hidden sm:inline">תת-פרק 1 מתוך 16 • 1.1 רציפות בנקודה, קושי, היינה ודיריכלה</span><button class="sub-nav-btn sub-nav-btn-next" onclick="showTab('tab-p1-2')" title="מעבר אל 1.2 אריתמטיקה, הרכבה ואי-רציפות" type="button"><span>הבא: 1.2 אריתמטיקה, הרכבה ואי-רציפות</span><span class="font-mono text-sm">←</span></button></div></div>
+<div class="my-3 p-3 rounded-xl bg-sky-50/80 border border-sky-200/90 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-bold text-sky-950">🧭 פתיחה ישירה של שלבי ההמחשה במעבדה האינטראקטיבית:</span><div class="flex flex-wrap gap-1.5"><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-10', 1)" type="button">🧪 שלב 1</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-10', 2)" type="button">🧪 שלב 2</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-10', 3)" type="button">🧪 שלב 3</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-10', 4)" type="button">🧪 שלב 4</button></div></div></div></div>
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 5.1</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    5.1 רציפות בנקודה, קושי, היינה ודיריכלה (5.1–5.10)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=XedHnyGf5z4&list=PLTtADTcICtHw"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="XedHnyGf5z4"
+            data-yt-list="PLTtADTcICtHw"
+            data-yt-title="5.1 רציפות בנקודה, קושי, היינה ודיריכלה (5.1–5.10) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="5.1 רציפות בנקודה, קושי, היינה ודיריכלה (5.1–5.10) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
+<div class="sub-nav-footer" data-subnav="tab-p1-1"><button class="sub-nav-btn" onclick="showTab('tab-catalog')" title="מעבר אל אינדקס כל המשפטים, הלמות והמושגים (5.1–5.49)" type="button"><span class="font-mono text-sm">→</span><span>הקודם: אינדקס כל המשפטים, הלמות והמושגים (5.1–5.49)</span></button><span class="text-[11px] font-bold text-sky-900 hidden sm:inline">תת-פרק 1 מתוך 16 • 1.1 רציפות בנקודה, קושי, היינה ודיריכלה</span><button class="sub-nav-btn sub-nav-btn-next" onclick="showTab('tab-p1-2')" title="מעבר אל 1.2 אריתמטיקה, הרכבה ואי-רציפות" type="button"><span>הבא: 1.2 אריתמטיקה, הרכבה ואי-רציפות</span><span class="font-mono text-sm">←</span></button></div></div>
 </div>
 <div class="eyelevel-mode-view">
 <article class="eye-book-article max-w-4xl mx-auto bg-white/95 rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 md:p-10 text-slate-800 leading-relaxed">
@@ -1686,7 +1749,54 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
 <div class="w-full overflow-hidden bg-white rounded-xl border border-sky-200/90 p-2 shadow-2xs">
 <svg class="w-full h-auto" data-item-index="23" id="svg-p1-5_23" viewbox="0 0 660 265"></svg>
 </div></div>
-<div class="my-3 p-3 rounded-xl bg-sky-50/80 border border-sky-200/90 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-bold text-sky-950">🧭 פתיחה ישירה של שלבי ההמחשה במעבדה האינטראקטיבית:</span><div class="flex flex-wrap gap-1.5"><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-23', 1)" type="button">🧪 שלב 1</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-23', 2)" type="button">🧪 שלב 2</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-23', 3)" type="button">🧪 שלב 3</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-23', 4)" type="button">🧪 שלב 4</button></div></div></div></div><div class="sub-nav-footer" data-subnav="tab-p1-2"><button class="sub-nav-btn" onclick="showTab('tab-p1-1')" title="מעבר אל 1.1 רציפות בנקודה, קושי, היינה ודיריכלה" type="button"><span class="font-mono text-sm">→</span><span>הקודם: 1.1 רציפות בנקודה, קושי, היינה ודיריכלה</span></button><span class="text-[11px] font-bold text-sky-900 hidden sm:inline">תת-פרק 2 מתוך 16 • 1.2 אריתמטיקה, הרכבה ואי-רציפות</span><button class="sub-nav-btn sub-nav-btn-next" onclick="showTab('tab-p1-3')" title="מעבר אל 1.3 רציפות בקטע, ערך הביניים ונקודת שבת" type="button"><span>הבא: 1.3 רציפות בקטע, ערך הביניים ונקודת שבת</span><span class="font-mono text-sm">←</span></button></div></div>
+<div class="my-3 p-3 rounded-xl bg-sky-50/80 border border-sky-200/90 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-bold text-sky-950">🧭 פתיחה ישירה של שלבי ההמחשה במעבדה האינטראקטיבית:</span><div class="flex flex-wrap gap-1.5"><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-23', 1)" type="button">🧪 שלב 1</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-23', 2)" type="button">🧪 שלב 2</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-23', 3)" type="button">🧪 שלב 3</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-23', 4)" type="button">🧪 שלב 4</button></div></div></div></div>
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 5.2</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    5.2 אריתמטיקה, הרכבה ואי-רציפות (5.11–5.23)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=mGYVSOL2AUk&list=PLTtADTcICtHw"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="mGYVSOL2AUk"
+            data-yt-list="PLTtADTcICtHw"
+            data-yt-title="5.2 אריתמטיקה, הרכבה ואי-רציפות (5.11–5.23) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="5.2 אריתמטיקה, הרכבה ואי-רציפות (5.11–5.23) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
+<div class="sub-nav-footer" data-subnav="tab-p1-2"><button class="sub-nav-btn" onclick="showTab('tab-p1-1')" title="מעבר אל 1.1 רציפות בנקודה, קושי, היינה ודיריכלה" type="button"><span class="font-mono text-sm">→</span><span>הקודם: 1.1 רציפות בנקודה, קושי, היינה ודיריכלה</span></button><span class="text-[11px] font-bold text-sky-900 hidden sm:inline">תת-פרק 2 מתוך 16 • 1.2 אריתמטיקה, הרכבה ואי-רציפות</span><button class="sub-nav-btn sub-nav-btn-next" onclick="showTab('tab-p1-3')" title="מעבר אל 1.3 רציפות בקטע, ערך הביניים ונקודת שבת" type="button"><span>הבא: 1.3 רציפות בקטע, ערך הביניים ונקודת שבת</span><span class="font-mono text-sm">←</span></button></div></div>
 </div>
 <div class="eyelevel-mode-view">
 <article class="eye-book-article max-w-4xl mx-auto bg-white/95 rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 md:p-10 text-slate-800 leading-relaxed">
@@ -2242,7 +2352,54 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
 <div class="w-full overflow-hidden bg-white rounded-xl border border-sky-200/90 p-2 shadow-2xs">
 <svg class="w-full h-auto" data-item-index="34" id="svg-p1-5_34" viewbox="0 0 660 265"></svg>
 </div></div>
-<div class="my-3 p-3 rounded-xl bg-sky-50/80 border border-sky-200/90 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-bold text-sky-950">🧭 פתיחה ישירה של שלבי ההמחשה במעבדה האינטראקטיבית:</span><div class="flex flex-wrap gap-1.5"><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-34', 1)" type="button">🧪 שלב 1</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-34', 2)" type="button">🧪 שלב 2</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-34', 3)" type="button">🧪 שלב 3</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-34', 4)" type="button">🧪 שלב 4</button></div></div></div></div><div class="sub-nav-footer" data-subnav="tab-p1-3"><button class="sub-nav-btn" onclick="showTab('tab-p1-2')" title="מעבר אל 1.2 אריתמטיקה, הרכבה ואי-רציפות" type="button"><span class="font-mono text-sm">→</span><span>הקודם: 1.2 אריתמטיקה, הרכבה ואי-רציפות</span></button><span class="text-[11px] font-bold text-sky-900 hidden sm:inline">תת-פרק 3 מתוך 16 • 1.3 רציפות בקטע, ערך הביניים ונקודת שבת</span><button class="sub-nav-btn sub-nav-btn-next" onclick="showTab('tab-p1-4')" title="מעבר אל 1.4 משפטי ויירשטראס, מונוטוניות והפוכות" type="button"><span>הבא: 1.4 משפטי ויירשטראס, מונוטוניות והפוכות</span><span class="font-mono text-sm">←</span></button></div></div>
+<div class="my-3 p-3 rounded-xl bg-sky-50/80 border border-sky-200/90 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-bold text-sky-950">🧭 פתיחה ישירה של שלבי ההמחשה במעבדה האינטראקטיבית:</span><div class="flex flex-wrap gap-1.5"><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-34', 1)" type="button">🧪 שלב 1</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-34', 2)" type="button">🧪 שלב 2</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-34', 3)" type="button">🧪 שלב 3</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-34', 4)" type="button">🧪 שלב 4</button></div></div></div></div>
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 5.3</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    5.3 רציפות בקטע, ערך הביניים ונקודת שבת (5.24–5.34)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=0YrI8O3g1DI&list=PLTtADTcICtHw"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="0YrI8O3g1DI"
+            data-yt-list="PLTtADTcICtHw"
+            data-yt-title="5.3 רציפות בקטע, ערך הביניים ונקודת שבת (5.24–5.34) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="5.3 רציפות בקטע, ערך הביניים ונקודת שבת (5.24–5.34) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
+<div class="sub-nav-footer" data-subnav="tab-p1-3"><button class="sub-nav-btn" onclick="showTab('tab-p1-2')" title="מעבר אל 1.2 אריתמטיקה, הרכבה ואי-רציפות" type="button"><span class="font-mono text-sm">→</span><span>הקודם: 1.2 אריתמטיקה, הרכבה ואי-רציפות</span></button><span class="text-[11px] font-bold text-sky-900 hidden sm:inline">תת-פרק 3 מתוך 16 • 1.3 רציפות בקטע, ערך הביניים ונקודת שבת</span><button class="sub-nav-btn sub-nav-btn-next" onclick="showTab('tab-p1-4')" title="מעבר אל 1.4 משפטי ויירשטראס, מונוטוניות והפוכות" type="button"><span>הבא: 1.4 משפטי ויירשטראס, מונוטוניות והפוכות</span><span class="font-mono text-sm">←</span></button></div></div>
 </div>
 <div class="eyelevel-mode-view">
 <article class="eye-book-article max-w-4xl mx-auto bg-white/95 rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 md:p-10 text-slate-800 leading-relaxed">
@@ -2778,7 +2935,54 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
 <div class="w-full overflow-hidden bg-white rounded-xl border border-sky-200/90 p-2 shadow-2xs">
 <svg class="w-full h-auto" data-item-index="45" id="svg-p1-5_45" viewbox="0 0 660 265"></svg>
 </div></div>
-<div class="my-3 p-3 rounded-xl bg-sky-50/80 border border-sky-200/90 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-bold text-sky-950">🧭 פתיחה ישירה של שלבי ההמחשה במעבדה האינטראקטיבית:</span><div class="flex flex-wrap gap-1.5"><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-45', 1)" type="button">🧪 שלב 1</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-45', 2)" type="button">🧪 שלב 2</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-45', 3)" type="button">🧪 שלב 3</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-45', 4)" type="button">🧪 שלב 4</button></div></div></div></div><div class="sub-nav-footer" data-subnav="tab-p1-4"><button class="sub-nav-btn" onclick="showTab('tab-p1-3')" title="מעבר אל 1.3 רציפות בקטע, ערך הביניים ונקודת שבת" type="button"><span class="font-mono text-sm">→</span><span>הקודם: 1.3 רציפות בקטע, ערך הביניים ונקודת שבת</span></button><span class="text-[11px] font-bold text-sky-900 hidden sm:inline">תת-פרק 4 מתוך 16 • 1.4 משפטי ויירשטראס, מונוטוניות והפוכות</span><button class="sub-nav-btn sub-nav-btn-next" onclick="showTab('tab-p1-5')" title="מעבר אל 1.5 רציפות במידה שווה ומשפט קנטור" type="button"><span>הבא: 1.5 רציפות במידה שווה ומשפט קנטור</span><span class="font-mono text-sm">←</span></button></div></div>
+<div class="my-3 p-3 rounded-xl bg-sky-50/80 border border-sky-200/90 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-bold text-sky-950">🧭 פתיחה ישירה של שלבי ההמחשה במעבדה האינטראקטיבית:</span><div class="flex flex-wrap gap-1.5"><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-45', 1)" type="button">🧪 שלב 1</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-45', 2)" type="button">🧪 שלב 2</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-45', 3)" type="button">🧪 שלב 3</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-45', 4)" type="button">🧪 שלב 4</button></div></div></div></div>
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 5.4</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    5.4 משפטי ויירשטראס, מונוטוניות והפוכות (5.35–5.45)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=20gkn2x4g98&list=PLTtADTcICtHw"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="20gkn2x4g98"
+            data-yt-list="PLTtADTcICtHw"
+            data-yt-title="5.4 משפטי ויירשטראס, מונוטוניות והפוכות (5.35–5.45) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="5.4 משפטי ויירשטראס, מונוטוניות והפוכות (5.35–5.45) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
+<div class="sub-nav-footer" data-subnav="tab-p1-4"><button class="sub-nav-btn" onclick="showTab('tab-p1-3')" title="מעבר אל 1.3 רציפות בקטע, ערך הביניים ונקודת שבת" type="button"><span class="font-mono text-sm">→</span><span>הקודם: 1.3 רציפות בקטע, ערך הביניים ונקודת שבת</span></button><span class="text-[11px] font-bold text-sky-900 hidden sm:inline">תת-פרק 4 מתוך 16 • 1.4 משפטי ויירשטראס, מונוטוניות והפוכות</span><button class="sub-nav-btn sub-nav-btn-next" onclick="showTab('tab-p1-5')" title="מעבר אל 1.5 רציפות במידה שווה ומשפט קנטור" type="button"><span>הבא: 1.5 רציפות במידה שווה ומשפט קנטור</span><span class="font-mono text-sm">←</span></button></div></div>
 </div>
 <div class="eyelevel-mode-view">
 <article class="eye-book-article max-w-4xl mx-auto bg-white/95 rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 md:p-10 text-slate-800 leading-relaxed">
@@ -3108,7 +3312,54 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
 <div class="w-full overflow-hidden bg-white rounded-xl border border-sky-200/90 p-2 shadow-2xs">
 <svg class="w-full h-auto" data-item-index="49" id="svg-p1-5_49" viewbox="0 0 660 265"></svg>
 </div></div>
-<div class="my-3 p-3 rounded-xl bg-sky-50/80 border border-sky-200/90 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-bold text-sky-950">🧭 פתיחה ישירה של שלבי ההמחשה במעבדה האינטראקטיבית:</span><div class="flex flex-wrap gap-1.5"><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-49', 1)" type="button">🧪 שלב 1</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-49', 2)" type="button">🧪 שלב 2</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-49', 3)" type="button">🧪 שלב 3</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-49', 4)" type="button">🧪 שלב 4</button></div></div></div></div><div class="sub-nav-footer" data-subnav="tab-p1-5"><button class="sub-nav-btn" onclick="showTab('tab-p1-4')" title="מעבר אל 1.4 משפטי ויירשטראס, מונוטוניות והפוכות" type="button"><span class="font-mono text-sm">→</span><span>הקודם: 1.4 משפטי ויירשטראס, מונוטוניות והפוכות</span></button><span class="text-[11px] font-bold text-sky-900 hidden sm:inline">תת-פרק 5 מתוך 16 • 1.5 רציפות במידה שווה ומשפט קנטור</span><button class="sub-nav-btn sub-nav-btn-next" onclick="showTab('tab-p2-1')" title="מעבר אל 2.1 הוכחות: קושי, היינה, שורש ודיריכלה" type="button"><span>הבא: 2.1 הוכחות: קושי, היינה, שורש ודיריכלה</span><span class="font-mono text-sm">←</span></button></div></div>
+<div class="my-3 p-3 rounded-xl bg-sky-50/80 border border-sky-200/90 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-bold text-sky-950">🧭 פתיחה ישירה של שלבי ההמחשה במעבדה האינטראקטיבית:</span><div class="flex flex-wrap gap-1.5"><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-49', 1)" type="button">🧪 שלב 1</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-49', 2)" type="button">🧪 שלב 2</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-49', 3)" type="button">🧪 שלב 3</button><button class="s-p1-step-btn" onclick="openSimModal('sim-thm-5-49', 4)" type="button">🧪 שלב 4</button></div></div></div></div>
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 5.5</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    5.5 רציפות במידה שווה ומשפט קנטור (5.46–5.49)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=kMPEG9s_iho&list=PLTtADTcICtHw"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="kMPEG9s_iho"
+            data-yt-list="PLTtADTcICtHw"
+            data-yt-title="5.5 רציפות במידה שווה ומשפט קנטור (5.46–5.49) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="5.5 רציפות במידה שווה ומשפט קנטור (5.46–5.49) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
+<div class="sub-nav-footer" data-subnav="tab-p1-5"><button class="sub-nav-btn" onclick="showTab('tab-p1-4')" title="מעבר אל 1.4 משפטי ויירשטראס, מונוטוניות והפוכות" type="button"><span class="font-mono text-sm">→</span><span>הקודם: 1.4 משפטי ויירשטראס, מונוטוניות והפוכות</span></button><span class="text-[11px] font-bold text-sky-900 hidden sm:inline">תת-פרק 5 מתוך 16 • 1.5 רציפות במידה שווה ומשפט קנטור</span><button class="sub-nav-btn sub-nav-btn-next" onclick="showTab('tab-p2-1')" title="מעבר אל 2.1 הוכחות: קושי, היינה, שורש ודיריכלה" type="button"><span>הבא: 2.1 הוכחות: קושי, היינה, שורש ודיריכלה</span><span class="font-mono text-sm">←</span></button></div></div>
 </div>
 <div class="eyelevel-mode-view">
 <article class="eye-book-article max-w-4xl mx-auto bg-white/95 rounded-3xl border border-sky-200/80 shadow-sm p-6 sm:p-8 md:p-10 text-slate-800 leading-relaxed">
@@ -10085,6 +10336,8 @@ function filterSidebarAndContent(query) {
 window.currentStudyMode = 'formal';
 
 function setStudyMode(mode, silent) {
+            if (typeof syncSummaryVideoPlacement === "function") syncSummaryVideoPlacement(mode);
+            if (typeof pauseAllSummaryVideos === "function") pauseAllSummaryVideos();
     if (!['formal', 'eyelevel', 'theorems'].includes(mode)) {
         mode = 'formal';
     }
@@ -10149,6 +10402,7 @@ function setStudyMode(mode, silent) {
 window.setStudyMode = setStudyMode;
 
 function showTab(tabId) {
+            if (typeof pauseAllSummaryVideos === "function") pauseAllSummaryVideos();
     document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active-nav'));
     const target = document.getElementById(tabId);
@@ -12353,5 +12607,100 @@ window.addEventListener('DOMContentLoaded', () => {
 <!-- Cloudflare Web Analytics -->
 <script data-cf-beacon='{"token": "cad01214e4b14a308da59cc7a8061fd3"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script>
 <!-- End Cloudflare Web Analytics -->
+
+
+<script id="yt-summary-video-script">
+/* YT-VIDEO-SUMMARY-JS */
+function syncSummaryVideoPlacement(mode) {
+    const activeMode = mode || document.body.getAttribute('data-study-mode')
+        || (document.body.classList.contains('study-mode-theorems') ? 'theorems'
+            : document.body.classList.contains('study-mode-eyelevel') ? 'eyelevel' : 'formal');
+    document.querySelectorAll('section[id^="tab-p1-"]').forEach(sec => {
+        const card = sec.querySelector('.video-summary-card');
+        if (!card) return;
+        const view = sec.querySelector('.' + activeMode + '-mode-view') || sec.querySelector('.formal-mode-view');
+        if (!view) return;
+        const footer = view.querySelector('.sub-nav-footer');
+        if (footer && footer.parentElement === view) {
+            if (card.parentElement !== view || card.nextElementSibling !== footer) {
+                view.insertBefore(card, footer);
+            }
+        } else if (card.parentElement !== view || card.nextElementSibling !== null) {
+            view.appendChild(card);
+        }
+    });
+}
+
+function pauseAllSummaryVideos() {
+    document.querySelectorAll('.yt-summary-iframe').forEach(frame => {
+        try {
+            if (frame.contentWindow) {
+                frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+            }
+        } catch (e) {}
+    });
+}
+
+function initYouTubeSummaryPlayers() {
+    const isHttpOrigin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+        && window.location.origin && window.location.origin !== 'null';
+
+    document.querySelectorAll('.yt-player-slot[data-yt-id]').forEach(slot => {
+        const videoId = slot.getAttribute('data-yt-id');
+        const listId = slot.getAttribute('data-yt-list') || '';
+        const title = slot.getAttribute('data-yt-title') || 'סרטון סיכום';
+        const watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + (listId ? '&list=' + encodeURIComponent(listId) : '');
+        const iframe = slot.querySelector('.yt-summary-iframe');
+
+        if (isHttpOrigin && iframe) {
+            const params = new URLSearchParams({
+                rel: '0',
+                enablejsapi: '1',
+                origin: window.location.origin
+            });
+            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            if (!iframe.getAttribute('src')) {
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
+            }
+        } else if (!isHttpOrigin && !slot.dataset.ytFallbackReady) {
+            slot.dataset.ytFallbackReady = '1';
+            slot.innerHTML = '';
+            const link = document.createElement('a');
+            link.href = watchUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'group absolute inset-0 block w-full h-full overflow-hidden';
+            link.title = title;
+
+            const img = document.createElement('img');
+            img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/maxresdefault.jpg';
+            img.alt = title;
+            img.className = 'w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300';
+            img.onerror = function() {
+                if (!this.dataset.fb) {
+                    this.dataset.fb = '1';
+                    this.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/hqdefault.jpg';
+                }
+            };
+
+            const overlay = document.createElement('div');
+            overlay.className = 'absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10 flex flex-col items-center justify-center p-4';
+            overlay.innerHTML = '<div class="w-16 h-12 md:w-20 md:h-14 rounded-2xl bg-red-600/95 group-hover:bg-red-600 group-hover:scale-110 text-white flex items-center justify-center shadow-2xl transition-all duration-200"><svg viewBox="0 0 24 24" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg></div><div class="mt-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-xs text-white text-xs font-bold border border-white/20 text-center">צפייה ב-YouTube</div>';
+
+            link.appendChild(img);
+            link.appendChild(overlay);
+            slot.appendChild(link);
+        }
+    });
+    syncSummaryVideoPlacement();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initYouTubeSummaryPlayers);
+} else {
+    initYouTubeSummaryPlayers();
+}
+</script>
+
 </body>
 </html>
