@@ -1601,7 +1601,7 @@
     <script src="ai_widget.js"></script>
 
     <!-- ============================================================= -->
-    <!-- חלונית מודאל (פעם ראשונה בלבד): הכרזה על תוסף Chrome לאו"פ -->
+    <!-- חלונית מודאל (מהכניסה ה-2, עד פעם ביום, מקסימום פעמיים): תוסף Chrome לאו"פ -->
     <!-- ============================================================= -->
     <style>
         @keyframes extModalPop {
@@ -1761,7 +1761,24 @@
 
     <script>
         (function () {
-            const STORAGE_KEY = 'chrome_ext_popup_seen_20474_v1';
+            const CONFIG = {
+                stateKey: 'chrome_ext_popup_state_20474_v2',
+                sessionKey: 'chrome_ext_popup_session_20474_v2',
+                oldV1Key: 'chrome_ext_popup_seen_20474_v1',
+                firstVisitKeys: ['infi_first_visit_timestamp'],
+                welcomeShownKeys: ['infi_welcome_modal_shown'],
+                visitCountKeys: ['infi_visit_count'],
+                minVisitToShow: 2,
+                maxShows: 2
+            };
+
+            function getLocalDayKey() {
+                const d = new Date();
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return y + '-' + m + '-' + day;
+            }
 
             function closeChromeExtModal() {
                 const m = document.getElementById('modal-chrome-extension');
@@ -1773,31 +1790,118 @@
             }
             window.closeChromeExtModal = closeChromeExtModal;
 
-            function maybeShowChromeExtModal() {
-                let alreadySeen = false;
+            function evaluateChromeExtPopup(checkedBeforeDomReady) {
+                let state = null;
+                let stateExisted = false;
+                const now = Date.now();
+                const today = getLocalDayKey();
+
                 try {
                     const testKey = '__ext_ls_test__';
                     localStorage.setItem(testKey, '1');
                     localStorage.removeItem(testKey);
-                    alreadySeen = localStorage.getItem(STORAGE_KEY) === 'true';
-                    if (alreadySeen) return;
-                    localStorage.setItem(STORAGE_KEY, 'true');
+
+                    const raw = localStorage.getItem(CONFIG.stateKey);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === 'object') {
+                            stateExisted = true;
+                            state = {
+                                visits: Math.max(0, parseInt(parsed.visits, 10) || 0),
+                                shownCount: Math.max(0, parseInt(parsed.shownCount, 10) || 0),
+                                lastShownDay: typeof parsed.lastShownDay === 'string' ? parsed.lastShownDay : ''
+                            };
+                        }
+                    }
+                    if (!state) {
+                        state = { visits: 0, shownCount: 0, lastShownDay: '' };
+                    }
+
+                    // חיבור למעקב הקיים בדפדפן (ללא קוקיז) עבור משתמשים חוזרים
+                    if (!stateExisted) {
+                        let isReturning = false;
+
+                        for (let i = 0; i < CONFIG.firstVisitKeys.length; i++) {
+                            const ts = parseInt(localStorage.getItem(CONFIG.firstVisitKeys[i]) || '0', 10);
+                            if (ts > 0 && !isNaN(ts) && (now - ts) > 60 * 1000) {
+                                isReturning = true;
+                            }
+                        }
+
+                        for (let i = 0; i < CONFIG.visitCountKeys.length; i++) {
+                            const vc = parseInt(localStorage.getItem(CONFIG.visitCountKeys[i]) || '0', 10);
+                            if (vc >= 2 && !isNaN(vc)) {
+                                state.visits = Math.max(state.visits, vc - 1);
+                                isReturning = true;
+                            }
+                        }
+
+                        if (checkedBeforeDomReady) {
+                            for (let i = 0; i < CONFIG.welcomeShownKeys.length; i++) {
+                                if (localStorage.getItem(CONFIG.welcomeShownKeys[i]) === 'true') {
+                                    isReturning = true;
+                                }
+                            }
+                        }
+
+                        if (isReturning) {
+                            state.visits = Math.max(state.visits, 1);
+                        }
+
+                        if (CONFIG.oldV1Key && localStorage.getItem(CONFIG.oldV1Key) === 'true') {
+                            state.visits = Math.max(state.visits, 1);
+                            state.shownCount = Math.max(state.shownCount, 1);
+                            state.lastShownDay = today;
+                        }
+                    }
+
+                    let countedThisSession = false;
+                    try {
+                        countedThisSession = sessionStorage.getItem(CONFIG.sessionKey) === '1';
+                        if (!countedThisSession) {
+                            state.visits += 1;
+                            sessionStorage.setItem(CONFIG.sessionKey, '1');
+                        }
+                    } catch (se) {
+                        state.visits += 1;
+                    }
+
+                    const shouldShow = (
+                        state.visits >= CONFIG.minVisitToShow &&
+                        state.shownCount < CONFIG.maxShows &&
+                        state.lastShownDay !== today
+                    );
+
+                    if (shouldShow) {
+                        state.shownCount += 1;
+                        state.lastShownDay = today;
+                    }
+
+                    localStorage.setItem(CONFIG.stateKey, JSON.stringify(state));
+
+                    if (!shouldShow) return;
                 } catch (e) {
                     return;
                 }
-                const m = document.getElementById('modal-chrome-extension');
-                if (m) {
-                    m.classList.remove('hidden');
-                    m.classList.add('flex');
-                    document.body.classList.add('overflow-hidden');
+
+                const showNow = function () {
+                    const m = document.getElementById('modal-chrome-extension');
+                    if (m) {
+                        m.classList.remove('hidden');
+                        m.classList.add('flex');
+                        document.body.classList.add('overflow-hidden');
+                    }
+                };
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', showNow);
+                } else {
+                    showNow();
                 }
             }
 
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', maybeShowChromeExtModal);
-            } else {
-                maybeShowChromeExtModal();
-            }
+            const checkedBeforeDomReady = document.readyState === 'loading';
+            evaluateChromeExtPopup(checkedBeforeDomReady);
 
             document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape') {
